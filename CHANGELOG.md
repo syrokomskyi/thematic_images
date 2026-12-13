@@ -3,6 +3,11 @@
 All notable changes to the project `ThematicImages` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Replaced the shut down `source.unsplash.com` backend with the documented [Openverse API](https://api.openverse.org/v1/): keyword search, random choice over results, retries on dead links, crop-and-resize to the requested size. The Unsplash service answers 503, so `NetworkImages` was entirely broken.
+- Removed the `nextUrl` getter: direct image URLs no longer exist, the download is two-phased (search, then fetch).
+
 ## 0.1.3
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.

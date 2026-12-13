@@ -28,7 +28,7 @@ _If you write an article about **ThematicImageGenerator** or any of [these](http
 
 ## 🚀 Usage
 
-By default the package uses `https://source.unsplash.com` as source of images.
+By default the package uses the documented [Openverse API](https://api.openverse.org/v1/) as source of images.
 
 ### Get an image
 
