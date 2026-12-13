@@ -3,7 +3,7 @@ business:
   schema: forge/managed-product@1
   role: managed-product
   mode: session
-  id: thematic-images
+  id: thematic_images
   profile: forge-shell
   businessRoot: C:\projects\dart-flutter
   generatedAt: 2026-12-13T16:38:36.488Z
