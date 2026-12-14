@@ -1,7 +1,7 @@
 name: thematic_images
 description: >-
-  The package generates thematic images with defined keywords and sizes.
-repository: https://github.com/signmotion/thematic_images.git
+  Generates thematic images by keywords and size: random openly licensed images via the Openverse API, or offline from a bundled dataset.
+repository: https://github.com/syrokomskyi/thematic_images
 topics:
   - generator
   - images

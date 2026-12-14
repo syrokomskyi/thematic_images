@@ -1,102 +1,152 @@
-# Thematic Image Generator
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/thematic_images?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/thematic_images?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/thematic_images?style=for-the-badge)
+Generate thematic images by keywords and size in Dart: random openly licensed images searched through the Openverse API, or an offline generator over a bundled dataset.
+The network generator performs live searches and downloads; use `LocalImages` when offline or deterministic output matters.
 
-![Cover - Thematic Image Generator](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/cover.webp)
+[![Pub version](https://img.shields.io/pub/v/thematic_images.svg)](https://pub.dev/packages/thematic_images)
+[![CI](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/thematic_images)](https://pub.dev/packages/thematic_images/score)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/thematic_images.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/thematic_images)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/thematic_images?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/thematic_images)
-[![Publisher](https://img.shields.io/pub/publisher/thematic_images?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[pub.dev](https://pub.dev/packages/thematic_images) | [API reference](https://pub.dev/documentation/thematic_images/latest/) | [Repository](https://github.com/syrokomskyi/thematic_images) | [License](https://github.com/syrokomskyi/thematic_images/blob/master/LICENSE)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/thematic_images/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/thematic_images/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/thematic_images?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/thematic_images/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/thematic_images?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/thematic_images/issues)
-[![Pub Score](https://img.shields.io/pub/points/thematic_images?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/thematic_images/score)
+## Quick start
 
-Generates thematic images with defined keywords and sizes.
-Easy-to-use and [well-tested](https://github.com/syrokomskyi/thematic_images/tree/master/test) Dart package.
-Feel free to use it in your awesome project.
+### AI-agent-assisted use
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/thematic_images/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/thematic_images)
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-Share some ❤️ and star repo to support the [Thematic Image Generator](https://github.com/syrokomskyi/thematic_images).
+**Integrate the package into your project:**
 
-_If you write an article about **ThematicImageGenerator** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+> Add the Dart package `thematic_images` to this project. Use `package:thematic_images/thematic_images.dart` and the package's image generators instead of handwritten placeholder-image glue. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-## 🚀 Usage
+**Generate placeholder artwork for a game prototype:**
 
-By default the package uses the documented [Openverse API](https://api.openverse.org/v1/) as source of images.
+> Generate thematic placeholder images for a game prototype with `thematic_images` in a Dart application. Produce three castle-themed images at fixed sizes, save them as PNG files, handle the empty-image fallback explicitly, and make any required project changes.
 
-### Get an image
+### Deterministic setup
 
-```dart
-// get an image generator
-final images = Images(keywords: ['castle']);
+Install the package:
 
-// generate an image
-final image = await images.next;
-
-// save the generated image as PNG file
-const file = 'example_image.png';
-final encoder = findEncoderForNamedImage(file)!;
-final bytes = encoder.encode(image);
-File(file).writeAsBytesSync(bytes);
-
+```sh
+dart pub add thematic_images
 ```
 
-![Output Castle - Thematic Images](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/example_image.png)
+Import it:
 
-## ✨ What's New
+```dart
+import 'package:thematic_images/thematic_images.dart';
+```
 
-Look at [changelog](https://pub.dev/packages/thematic_images/changelog).
+Generate an image by keyword and save it:
 
-## 👋 Welcome
+```dart
+final images = NetworkImages(keywords: ['castle']);
+final image = await images.next;
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/thematic_images/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/thematic_images/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+final bytes = findEncoderForNamedImage('castle.png')!.encode(image);
+File('castle.png').writeAsBytesSync(bytes);
+```
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+## Capability map
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+| Member | Kind | Description |
+| --- | --- | --- |
+| `Images` | abstract class | Common generator contract: keywords, width, height, key, and the `next` getter. |
+| `NetworkImages` | class | Searches the documented [Openverse API](https://api.openverse.org/v1/) — no API key required — downloads a random candidate, and fits it to the requested size. |
+| `LocalImages` | class | Offline generator drawing from the dataset bundled into the package. |
+| `next` | getter | The next image; never throws — failures yield an empty image. |
+| `emptyImage` | member | The fallback returned on failure; test for it before trusting output. |
+| `keywords` | parameter | Search terms for the network generator. |
+| `width` / `height` | parameters | Output dimensions, defaulting to 512. |
+| `key` | parameter | Deterministic selection key; random when omitted. |
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+## Usage
 
-The package **ThematicImageGenerator** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/thematic_images). Feel free to report issues
-or create a pull-request there.
+The examples assume the imports:
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/thematic_images).
+```dart
+import 'dart:io';
 
-And here is a curated list of how you can help:
+import 'package:image/image.dart';
+import 'package:thematic_images/thematic_images.dart';
+```
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+![Output of the example — a castle image generated from keywords](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/example_image.png)
 
-## ✅ TODO (perhaps)
+The image above is the output of the example program: an openly licensed castle photograph found through Openverse, fitted to the requested size.
 
-Once you start using the **ThematicImageGenerator**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+### Network generation
 
-- Notes on the image.
-- Styles of images.
-- Random sizes options.
-- Just a one-filled-color image.
-- Local images with keywords.
+```dart
+final images = NetworkImages(
+  keywords: ['castle'],
+  width: 1024,
+  height: 768,
+);
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+final image = await images.next;
+if (image.width == 0) {
+  // emptyImage arrived — the search or every download failed;
+  // retry, broaden the keywords, or fall back to LocalImages
+}
+```
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+`NetworkImages` queries the documented Openverse API without a key, picks a random candidate out of twenty results, and tries up to five candidates until one downloads and decodes. Aggregated content means dead links are normal — the retry loop absorbs them.
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+### Offline generation
+
+```dart
+final images = LocalImages(width: 512, height: 512);
+final image = await images.next;
+```
+
+`LocalImages` never touches the network: it draws from the dataset compiled into the package and resizes with cubic interpolation.
+
+### Saving the result
+
+```dart
+const file = 'example_image.png';
+final encoder = findEncoderForNamedImage(file)!;
+File(file).writeAsBytesSync(encoder.encode(image));
+```
+
+The generator returns the `Image` type of the [`image`](https://pub.dev/packages/image) package — encoding, further transforms, and format conversion are its domain.
+
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
+
+## Platform notes and limitations
+
+`next` never throws. Network failures, empty search results, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately.
+
+`NetworkImages` requires connectivity and depends on the Openverse catalog; result content and licensing metadata live outside the package's control. `LocalImages` works fully offline but offers no keyword filtering.
+
+The library itself is pure Dart over `dio` and `image` — VM, Flutter, and browser targets all compile. Encoding the result to a file needs `dart:io` and therefore excludes the browser, exactly as in the example.
+
+## Verification
+
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+See [Dart CI](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/thematic_images/tree/master/test).
+
+## Contributing
+
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/thematic_images/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/thematic_images/issues) for bug reports and feature proposals.
+
+## Acknowledgements
+
+No additional acknowledgements are recorded for this package.
+
+## License and attribution
+
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/thematic_images/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering
