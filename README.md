@@ -1,7 +1,16 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/warpgogol-mark.png) open engineering
 
 Generate thematic images by keywords and size in Dart: random openly licensed images searched through the Openverse API, or an offline generator over a bundled dataset.
-The network generator performs live searches and downloads; use `LocalImages` when offline or deterministic output matters.
+The network generator performs live searches and downloads; use `LocalImages` with an explicit key when offline or repeatable output matters.
+
+API fingerprint:
+
+```dart
+final network = NetworkImages(keywords: ['castle'], width: 512, height: 512);
+final image = await network.next;
+final offline = LocalImages(width: 512, height: 512);
+final fallback = await offline.next;
+```
 
 [![Pub version](https://img.shields.io/pub/v/thematic_images.svg)](https://pub.dev/packages/thematic_images)
 [![CI](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml)
@@ -11,17 +20,29 @@ The network generator performs live searches and downloads; use `LocalImages` wh
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `thematic_images` to this project. Use `package:thematic_images/thematic_images.dart` and the package's image generators instead of handwritten placeholder-image glue. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `thematic_images` to this project.
+
+Inspect the installed package version and public API. Use `package:thematic_images/thematic_images.dart` and the package's image generators instead of handwritten placeholder-image glue while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Generate placeholder artwork for a game prototype:**
 
-> Generate thematic placeholder images for a game prototype with `thematic_images` in a Dart application. Produce three castle-themed images at fixed sizes, save them as PNG files, handle the empty-image fallback explicitly, and make any required project changes.
+```text
+Generate thematic placeholder images for a game prototype with `thematic_images` in a Dart application.
+
+Produce three castle-themed images at fixed sizes, save them as PNG files, and handle the empty-image fallback explicitly.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -37,15 +58,19 @@ Import it:
 import 'package:thematic_images/thematic_images.dart';
 ```
 
-Generate an image by keyword and save it:
+Generate a repeatable offline image and inspect its dimensions:
 
 ```dart
-final images = NetworkImages(keywords: ['castle']);
+final images = LocalImages(width: 64, height: 64, key: 0);
 final image = await images.next;
-
-final bytes = findEncoderForNamedImage('castle.png')!.encode(image);
-File('castle.png').writeAsBytesSync(bytes);
+print('${image.width}x${image.height}');
 ```
+
+```text
+64x64
+```
+
+`LocalImages` uses the dataset bundled into the package, so the smoke path works without network access; the explicit key selects the same source image on every run. Use `NetworkImages` when live Openverse search results are the desired input.
 
 ## Capability map
 
@@ -114,7 +139,7 @@ The generator returns the `Image` type of the [`image`](https://pub.dev/packages
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 `next` never throws. Network failures, empty search results, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately.
 
@@ -125,6 +150,8 @@ The library itself is pure Dart over `dio` and `image` — VM, Flutter, and brow
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/thematic_images/tree/master/test).
 
@@ -143,10 +170,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/warpgogol-mark.png) open engineering
