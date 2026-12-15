@@ -17,4 +17,4 @@ dart pub get
 dart run example/main.dart
 ```
 
-The program writes `example_image.png` into the working directory — the same file displayed in the package README. The example source is `example/main.dart`; it resolves the package through the repository root rather than its own `pubspec.yaml`.
+The program writes `_output/example_image.png` below the working directory and exits nonzero when Openverse returns no decodable image. The committed `images/example_image.png` shown in the package README is one earlier output of this program, not a file overwritten by every run. The example source is `example/main.dart`; it resolves the package through the repository root rather than its own `pubspec.yaml`.

@@ -7,6 +7,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 - Replaced the shut down `source.unsplash.com` backend with the documented [Openverse API](https://api.openverse.org/v1/): keyword search, random choice over results, retries on dead links, crop-and-resize to the requested size. The Unsplash service answers 503, so `NetworkImages` was entirely broken.
 - Removed the `nextUrl` getter: direct image URLs no longer exist, the download is two-phased (search, then fetch).
+- Added constructor validation for positive integral finite image dimensions instead of converting misuse into an empty-image generation failure.
+- Made network client ownership explicit: an optional caller-owned `Dio` can be injected, internally created clients use bounded timeouts and are closed after each request, and extreme-aspect crops cannot round to zero dimensions.
+- Replaced assertion-free live-only network coverage with deterministic fake-adapter tests, explicit-key local coverage, and an honestly tagged live Openverse smoke test.
+- Corrected the example output path and empty-fallback behavior, documentation key semantics, strict CI analysis, and dartdoc warnings.
 
 ## 0.1.3
 

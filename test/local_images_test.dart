@@ -1,3 +1,4 @@
+import 'package:image/image.dart';
 import 'package:test/test.dart';
 import 'package:thematic_images/thematic_images.dart';
 
@@ -16,6 +17,13 @@ void main() {
         final file = save('local', '${i}_${w}x$h.png', await images.next);
         checkFileImage(file, width: w, height: h);
       }
+    });
+
+    test('Same explicit key selects the same source image', () async {
+      final first = await LocalImages(width: 32, height: 32, key: 7).next;
+      final second = await LocalImages(width: 32, height: 32, key: 7).next;
+
+      expect(encodePng(first), equals(encodePng(second)));
     });
   });
 }

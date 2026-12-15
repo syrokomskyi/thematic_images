@@ -3,14 +3,22 @@ part of '../../thematic_images.dart';
 /// Entrance point for generate images using Internet.
 class NetworkImages extends Images {
   /// Constructs an image generator.
+  ///
+  /// A caller-supplied [dio] remains owned by the caller and is useful for
+  /// tests or custom timeout/proxy configuration. Otherwise each request uses
+  /// a bounded-timeout client that is closed when the request finishes.
   NetworkImages({
     super.keywords,
     super.width,
     super.height,
     super.key,
-  });
+    Dio? dio,
+  }) : _dio = dio;
 
-  /// A key of image. Range: [1; 100].
+  final Dio? _dio;
+
+  /// A key selecting the Openverse result page. Any integer is accepted and
+  /// reduced into the requested page range; live catalog output remains random.
   @override
   int get key => _key ?? genRandomNumber.nextInt(100) + 1;
 
@@ -25,39 +33,57 @@ class NetworkImages extends Images {
   /// How many search results we ask for a random choice.
   static const pageSize = 20;
 
+  static const _connectTimeout = Duration(seconds: 10);
+  static const _sendTimeout = Duration(seconds: 10);
+  static const _receiveTimeout = Duration(seconds: 30);
+
   @override
   Future<Image?> get innerNext async {
-    final dio = Dio();
+    final ownsDio = _dio == null;
+    final dio = _dio ??
+        Dio(
+          BaseOptions(
+            connectTimeout: _connectTimeout,
+            sendTimeout: _sendTimeout,
+            receiveTimeout: _receiveTimeout,
+          ),
+        );
 
-    final search = await dio.get<Map<String, dynamic>>(
-      baseUrl,
-      queryParameters: <String, dynamic>{
-        'page_size': '$pageSize',
-        'page': '${key % 5 + 1}',
-        if (hasKeywords) 'q': keywords.join(' '),
-      },
-    );
-    if (search.statusCode != 200 || search.data == null) {
-      throw Exception(search.statusMessage);
-    }
+    try {
+      final search = await dio.get<Map<String, dynamic>>(
+        baseUrl,
+        queryParameters: <String, dynamic>{
+          'page_size': '$pageSize',
+          'page': '${key % 5 + 1}',
+          if (hasKeywords) 'q': keywords.join(' '),
+        },
+      );
+      if (search.statusCode != 200 || search.data == null) {
+        throw Exception(search.statusMessage);
+      }
 
-    final results = (search.data!['results'] as List?)
-            ?.whereType<Map<String, dynamic>>()
-            .toList() ??
-        [];
-    if (results.isEmpty) {
+      final results = (search.data!['results'] as List?)
+              ?.whereType<Map<String, dynamic>>()
+              .toList() ??
+          [];
+      if (results.isEmpty) {
+        return null;
+      }
+
+      final candidates = results.toList()..shuffle(genRandomNumber);
+      for (final candidate in candidates.take(maxAttempts)) {
+        final image = await _download(dio, candidate['url'] as String? ?? '');
+        if (image != null) {
+          return image;
+        }
+      }
+
       return null;
-    }
-
-    final candidates = results.toList()..shuffle(genRandomNumber);
-    for (final candidate in candidates.take(maxAttempts)) {
-      final image = await _download(dio, candidate['url'] as String? ?? '');
-      if (image != null) {
-        return image;
+    } finally {
+      if (ownsDio) {
+        dio.close();
       }
     }
-
-    return null;
   }
 
   /// Downloads and decodes an image by [url], then fits it
@@ -111,7 +137,7 @@ class NetworkImages extends Images {
 
     var cropped = src;
     if (srcAspect > targetAspect) {
-      final w = (src.height * targetAspect).round();
+      final w = (src.height * targetAspect).round().clamp(1, src.width).toInt();
       cropped = copyCrop(
         src,
         x: (src.width - w) ~/ 2,
@@ -120,7 +146,7 @@ class NetworkImages extends Images {
         height: src.height,
       );
     } else if (srcAspect < targetAspect) {
-      final h = (src.width / targetAspect).round();
+      final h = (src.width / targetAspect).round().clamp(1, src.height).toInt();
       cropped = copyCrop(
         src,
         x: 0,

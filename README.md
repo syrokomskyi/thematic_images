@@ -79,11 +79,12 @@ print('${image.width}x${image.height}');
 | `Images` | abstract class | Common generator contract: keywords, width, height, key, and the `next` getter. |
 | `NetworkImages` | class | Searches the documented [Openverse API](https://api.openverse.org/v1/) — no API key required — downloads a random candidate, and fits it to the requested size. |
 | `LocalImages` | class | Offline generator drawing from the dataset bundled into the package. |
-| `next` | getter | The next image; never throws — failures yield an empty image. |
+| `next` | getter | The next image; operational failures yield an empty image. |
 | `emptyImage` | member | The fallback returned on failure; test for it before trusting output. |
 | `keywords` | parameter | Search terms for the network generator. |
-| `width` / `height` | parameters | Output dimensions, defaulting to 512. |
-| `key` | parameter | Deterministic selection key; random when omitted. |
+| `width` / `height` | parameters | Positive integral output dimensions, defaulting to 512; invalid values throw `ArgumentError` at construction. |
+| `key` | parameter | Deterministic source selection for `LocalImages`; for `NetworkImages` it selects the Openverse result page while live output remains random and catalog-dependent. Random when omitted. |
+| `dio` | parameter | Optional caller-owned `Dio` for tests or custom network configuration; internally created clients use bounded timeouts and are closed after each request. |
 
 ## Usage
 
@@ -130,9 +131,11 @@ final image = await images.next;
 ### Saving the result
 
 ```dart
-const file = 'example_image.png';
+const file = '_output/example_image.png';
 final encoder = findEncoderForNamedImage(file)!;
-File(file).writeAsBytesSync(encoder.encode(image));
+File(file)
+  ..createSync(recursive: true)
+  ..writeAsBytesSync(encoder.encode(image));
 ```
 
 The generator returns the `Image` type of the [`image`](https://pub.dev/packages/image) package — encoding, further transforms, and format conversion are its domain.
@@ -141,19 +144,15 @@ Use the capability map for the complete API surface. Generated API documentation
 
 ## Contracts and limitations
 
-`next` never throws. Network failures, empty search results, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately.
+`next` never throws for operational generation failures. Network failures, empty search results, timeouts, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately. Constructor misuse is different: supplied width and height must be finite positive integers and invalid values throw `ArgumentError` immediately.
 
-`NetworkImages` requires connectivity and depends on the Openverse catalog; result content and licensing metadata live outside the package's control. `LocalImages` works fully offline but offers no keyword filtering.
+`NetworkImages` requires connectivity and depends on the Openverse catalog; result content and licensing metadata live outside the package's control. Internally created network clients use bounded connect/send/receive timeouts and are closed after each request. Supplying a caller-owned `Dio` is the supported seam for tests, proxies, and custom timeout policy. `LocalImages` works fully offline but offers no keyword filtering.
 
 The library itself is pure Dart over `dio` and `image` — VM, Flutter, and browser targets all compile. Encoding the result to a file needs `dart:io` and therefore excludes the browser, exactly as in the example.
 
 ## Verification
 
-CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
-
-The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
-
-See [Dart CI](https://github.com/syrokomskyi/thematic_images/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/thematic_images/tree/master/test).
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs fatal-info/fatal-warning static analysis, and executes deterministic unit tests; the live Openverse smoke test is tagged `network` and excluded from CI.
 
 ## Contributing
 

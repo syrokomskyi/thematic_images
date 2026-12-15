@@ -9,8 +9,17 @@ void main() async {
 
   // generate an image and save as PNG file
   final image = await images.next;
-  const file = 'example_image.png';
+  if (image.width == 0 || image.height == 0) {
+    stderr.writeln('Openverse returned no decodable image.');
+    exitCode = 1;
+    return;
+  }
+
+  const file = '_output/example_image.png';
   final encoder = findEncoderForNamedImage(file)!;
   final bytes = encoder.encode(image);
-  File(file).writeAsBytesSync(bytes);
+  File(file)
+    ..createSync(recursive: true)
+    ..writeAsBytesSync(bytes);
+  stdout.writeln('Image written to `$file`.');
 }

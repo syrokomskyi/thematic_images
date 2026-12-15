@@ -1,5 +1,18 @@
 part of '../../thematic_images.dart';
 
+void _validateDimension(num? value, String name) {
+  if (value == null) {
+    return;
+  }
+  if (!value.isFinite || value <= 0 || value % 1 != 0) {
+    throw ArgumentError.value(
+      value,
+      name,
+      'must be a positive finite integral pixel count',
+    );
+  }
+}
+
 /// Entrance point for generate images.
 abstract class Images {
   /// Constructs an image generator.
@@ -10,7 +23,10 @@ abstract class Images {
     int? key,
   })  : _width = width,
         _height = height,
-        _key = key;
+        _key = key {
+    _validateDimension(width, 'width');
+    _validateDimension(height, 'height');
+  }
 
   /// Keywords for generate images.
   final List<String> keywords;
