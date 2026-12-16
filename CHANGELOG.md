@@ -1,37 +1,60 @@
 # Changelog
 
-All notable changes to the project `ThematicImages` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Replaced the shut down `source.unsplash.com` backend with the documented [Openverse API](https://api.openverse.org/v1/): keyword search, random choice over results, retries on dead links, crop-and-resize to the requested size. The Unsplash service answers 503, so `NetworkImages` was entirely broken.
-- Removed the `nextUrl` getter: direct image URLs no longer exist, the download is two-phased (search, then fetch).
-- Added constructor validation for positive integral finite image dimensions instead of converting misuse into an empty-image generation failure.
-- Made network client ownership explicit: an optional caller-owned `Dio` can be injected, internally created clients use bounded timeouts and are closed after each request, and extreme-aspect crops cannot round to zero dimensions.
+## 1.0.0
+
+### Breaking
+
+- Removed the `nextUrl` getter: direct image URLs no longer exist because downloading is now two-phased (search, then fetch).
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Replaced the shut down `source.unsplash.com` backend with the documented Openverse API: keyword search, random choice over results, retries on dead links, and crop-and-resize to the requested size.
+- Made network client ownership explicit: callers may inject an owned `Dio`; internally created clients use bounded timeouts and are closed after each request.
+
+### Fixed
+
+- Constructor validation now rejects non-positive, non-integral, or non-finite image dimensions instead of converting misuse into an empty-image generation failure.
+- Extreme-aspect crops can no longer round to zero dimensions.
 - Replaced assertion-free live-only network coverage with deterministic fake-adapter tests, explicit-key local coverage, and an honestly tagged live Openverse smoke test.
-- Corrected the example output path and empty-fallback behavior, documentation key semantics, strict CI analysis, and dartdoc warnings.
+- Corrected the example output path, empty-fallback behavior, documentation key semantics, strict CI analysis, and dartdoc warnings.
 
 ## 0.1.3
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.2
 
-- Changed the style for shields in `README`.
-- Added a link to [Awesome Flutter](https://github.com/Solido/awesome-flutter) in `example/README`.
-- Stabilized CI for tests.
-- Excluded some folders from the analysis.
-- Updated cover.
+### Docs
+
+- Updated shields, cover art, and the example README.
+
+### CI/Infra
+
+- Stabilized CI test execution and narrowed analysis exclusions.
 
 ## 0.1.1
 
-- Added CI for GitHub.
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), added a quality code badge, replaced badges with supported platforms to <https://badgen.net/pub>, updated a curated list, provided emojis to some sections etc.
-- Upgraded dependencies.
+### Docs
+
+- Iterated on README presentation, badges, curated links, and contribution guidance.
+
+### CI/Infra
+
+- Added GitHub CI and upgraded dependencies.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
