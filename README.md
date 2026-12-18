@@ -1,7 +1,7 @@
 [warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/thematic_images/master/images/warpgogol-mark.png) open engineering
 
-Generate thematic images by keywords and size in Dart: random openly licensed images searched through the Openverse API, or an offline generator over a bundled dataset.
-The network generator performs live searches and downloads; use `LocalImages` with an explicit key when offline or repeatable output matters.
+Generate thematic images by keywords and size in Dart: random openly licensed images searched through the Openverse API, or an offline generator over a compact provenance-audited procedural dataset.
+The network generator performs live searches and downloads; use `LocalImages` with an explicit key when offline or repeatable output matters. Bundled offline artwork is deliberately procedural placeholder art with auditable provenance, not stock photography.
 
 API fingerprint:
 
@@ -70,7 +70,7 @@ print('${image.width}x${image.height}');
 64x64
 ```
 
-`LocalImages` uses the dataset bundled into the package, so the smoke path works without network access; the explicit key selects the same source image on every run. Use `NetworkImages` when live Openverse search results are the desired input.
+`LocalImages` uses the compact procedural dataset bundled into the package, so the smoke path works without network access; the explicit key selects the same source image within one package version. Use `NetworkImages` when live Openverse search results are the desired input.
 
 ## Capability map
 
@@ -78,12 +78,15 @@ print('${image.width}x${image.height}');
 | --- | --- | --- |
 | `Images` | abstract class | Common generator contract: keywords, width, height, key, and the `next` getter. |
 | `NetworkImages` | class | Searches the documented [Openverse API](https://api.openverse.org/v1/) — no API key required — downloads a random candidate, and fits it to the requested size. |
-| `LocalImages` | class | Offline generator drawing from the dataset bundled into the package. |
+| `LocalImages` | class | Offline generator drawing from a bundled or caller-supplied provenance-described dataset. |
+| `LocalImageAsset` | class | Immutable metadata and lazy base64 payload for one offline asset: keywords, dimensions, SHA-256 digest, creator, license, source, and provenance. |
+| `localImageAssets` | constant | Bundled deterministic procedural CC0-1.0 placeholder dataset. |
 | `next` | getter | The next image; operational failures yield an empty image. |
 | `emptyImage` | member | The fallback returned on failure; test for it before trusting output. |
 | `keywords` | parameter | Search terms for the network generator. |
 | `width` / `height` | parameters | Positive integral output dimensions, defaulting to 512; invalid values throw `ArgumentError` at construction. |
 | `key` | parameter | Deterministic source selection for `LocalImages`; for `NetworkImages` it selects the Openverse result page while live output remains random and catalog-dependent. Random when omitted. |
+| `assets` | parameter | Optional caller-owned dataset for `LocalImages`; empty datasets throw `ArgumentError`. |
 | `dio` | parameter | Optional caller-owned `Dio` for tests or custom network configuration; internally created clients use bounded timeouts and are closed after each request. |
 
 ## Usage
@@ -126,7 +129,30 @@ final images = LocalImages(width: 512, height: 512);
 final image = await images.next;
 ```
 
-`LocalImages` never touches the network: it draws from the dataset compiled into the package and resizes with cubic interpolation.
+`LocalImages` never touches the network: it draws from compact base64 payloads decoded lazily at runtime and resizes with cubic interpolation. The bundled scenes are deterministic procedural placeholders rather than photographs or copied artwork.
+
+### Auditing and supplying datasets
+
+Every bundled image carries public provenance metadata:
+
+```dart
+final asset = localImageAssets.first;
+print('${asset.title}: ${asset.license}, sha256 ${asset.sha256}');
+print(asset.provenance);
+```
+
+Applications that own or audit their own assets can inject them through the dataset adapter seam:
+
+```dart
+final images = LocalImages(
+  width: 256,
+  height: 256,
+  key: 0,
+  assets: [localImageAssets.first],
+);
+```
+
+In the repository, `assets/local-images/manifest.json` records the canonical binary file, keywords, digest, license, source recipe, and provenance statement for each bundled asset. Tests verify that the manifest, binary WebP files, and embedded base64 payloads remain synchronized.
 
 ### Saving the result
 
@@ -144,9 +170,11 @@ Use the capability map for the complete API surface. Generated API documentation
 
 ## Contracts and limitations
 
-`next` never throws for operational generation failures. Network failures, empty search results, timeouts, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately. Constructor misuse is different: supplied width and height must be finite positive integers and invalid values throw `ArgumentError` immediately.
+`next` never throws for operational generation failures. Network failures, empty search results, timeouts, and undecodable downloads all surface as the same empty image — check the output before using it, and retry or fall back deliberately. Constructor misuse is different: supplied width and height must be finite positive integers and invalid values throw `ArgumentError` immediately; an explicitly empty local `assets` dataset is likewise rejected.
 
-`NetworkImages` requires connectivity and depends on the Openverse catalog; result content and licensing metadata live outside the package's control. Internally created network clients use bounded connect/send/receive timeouts and are closed after each request. Supplying a caller-owned `Dio` is the supported seam for tests, proxies, and custom timeout policy. `LocalImages` works fully offline but offers no keyword filtering.
+`NetworkImages` requires connectivity and depends on the Openverse catalog; result content and licensing metadata live outside the package's control. Internally created network clients use bounded connect/send/receive timeouts and are closed after each request. Supplying a caller-owned `Dio` is the supported seam for tests, proxies, and custom timeout policy. `LocalImages` works fully offline but offers no keyword filtering; asset keywords are metadata for selection and auditing, not a query API.
+
+The bundled offline dataset is deterministic procedural placeholder art generated by `tool/generate_local_assets.py` without third-party image inputs. Every asset exposes a SHA-256 digest and CC0-1.0 licensing/provenance metadata through `LocalImageAsset`; the repository also carries the corresponding binary files and machine-readable manifest under `assets/local-images/`. Replacing the historical unprovenanced artwork means pixel output for a fixed key differs from releases before 1.2.0, while dimensions and API behavior remain stable.
 
 The library itself is pure Dart over `dio` and `image` — VM, Flutter, and browser targets all compile. Encoding the result to a file needs `dart:io` and therefore excludes the browser, exactly as in the example.
 

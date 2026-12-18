@@ -1,13 +1,28 @@
 # Tools for Package
 
-## DataPipe
+## Local image dataset
 
-See <https://github.com/signmotion/data_pipe> for build a data file.
+`generate_local_assets.py` is the authoritative generator for the bundled
+offline dataset. It creates deterministic procedural WebP scenes, writes the
+human-auditable manifest, and embeds compact base64 payloads into
+`lib/src/images/local_images_data.dart`.
 
-Just run the tests
+The generator deliberately reads no third-party image input. Every generated
+asset is therefore traceable to this repository's procedural recipe and is
+published under CC0-1.0 in the manifest.
+
+Requirements:
 
 ```sh
-cls | dart test --concurrency=1
+python -m pip install -r tool/requirements.txt
 ```
 
-and take the file `./test/_output/directory_to_dart_const_tags_bytes.dart`.
+Regenerate after changing scene recipes or metadata policy:
+
+```sh
+python tool/generate_local_assets.py
+```
+
+Verification is repository-local: `dart test --exclude-tags network` checks
+that embedded payloads, binary assets, dimensions, licenses, provenance fields,
+and SHA-256 digests stay synchronized.

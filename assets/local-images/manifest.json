@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "description": "Provenance and integrity manifest for the bundled offline image dataset.",
+  "generator": {
+    "tool": "tool/generate_local_assets.py",
+    "deterministicSeedBase": 7300,
+    "inputPolicy": "No third-party image inputs; all pixels are procedural compositions."
+  },
+  "assets": [
+    {
+      "id": "castle-river-mountains",
+      "title": "Castle above a mountain river",
+      "file": "assets/local-images/castle-river-mountains.webp",
+      "keywords": [
+        "castle",
+        "river",
+        "mountains",
+        "forest"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 8654,
+      "sha256": "95280b76a2709cdd1fac0ace72358d182a983df6e1620f5c73aeeaee941e05b7",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#castle-river-mountains",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "forest-moon-night",
+      "title": "Moonlit night forest",
+      "file": "assets/local-images/forest-moon-night.webp",
+      "keywords": [
+        "forest",
+        "moon",
+        "night",
+        "fireflies"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 9910,
+      "sha256": "521b87954f07d0624184a37fe4eabf7a2b0fde92152ca37ee9b51a9ada37c64c",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#forest-moon-night",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "space-planets",
+      "title": "Planets and rocks in deep space",
+      "file": "assets/local-images/space-planets.webp",
+      "keywords": [
+        "space",
+        "planet",
+        "stars",
+        "rocks"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 9852,
+      "sha256": "1830e8296215085270e64ba4631706ded6735bb638292d1f0e10e97d3e8b1e1e",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#space-planets",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "underwater-waves",
+      "title": "Fish in underwater light",
+      "file": "assets/local-images/underwater-waves.webp",
+      "keywords": [
+        "underwater",
+        "waves",
+        "fish",
+        "coral"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 10768,
+      "sha256": "76f3114e47360624471f6c1e34d108e2d75800040aaeb207fbbd6e430c5a40dd",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#underwater-waves",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "desert-planet-rocks",
+      "title": "Desert beneath a large planet",
+      "file": "assets/local-images/desert-planet-rocks.webp",
+      "keywords": [
+        "desert",
+        "planet",
+        "rocks",
+        "sand"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 5112,
+      "sha256": "898fe8b48ed1ed5a378175e1016c2ed2d05000ef67b2c9fac480590496348be0",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#desert-planet-rocks",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "mushroom-forest",
+      "title": "Glowing mushrooms in a dark forest",
+      "file": "assets/local-images/mushroom-forest.webp",
+      "keywords": [
+        "mushrooms",
+        "forest",
+        "night",
+        "glow"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 12410,
+      "sha256": "9a3cd337aca703b987232184b9a8181991a8d543f653be5d50296cb846583412",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#mushroom-forest",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "bridge-river-town",
+      "title": "Bridge across a river valley",
+      "file": "assets/local-images/bridge-river-town.webp",
+      "keywords": [
+        "bridge",
+        "river",
+        "town",
+        "sunset"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 7358,
+      "sha256": "bc0f89544e03ed93af74fc1810eaa418f7fac783c40ea98162974d6336a7a0ee",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#bridge-river-town",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "winter-castle",
+      "title": "Castle in falling snow",
+      "file": "assets/local-images/winter-castle.webp",
+      "keywords": [
+        "winter",
+        "castle",
+        "snow",
+        "mountains"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 8712,
+      "sha256": "8875e87407a4b43680166463eb990f181bb5976f5727295d7c8fde0abe3aabc9",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#winter-castle",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "waterfall-forest",
+      "title": "Waterfall in a deep forest",
+      "file": "assets/local-images/waterfall-forest.webp",
+      "keywords": [
+        "waterfall",
+        "forest",
+        "river",
+        "mountains"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 6144,
+      "sha256": "5dd1b147dd37990cb0a8557c43022ca4a5faa756c8be821c3eb2211aef0f700d",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#waterfall-forest",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "flowers-lake-mountains",
+      "title": "Flowers beside a mountain lake",
+      "file": "assets/local-images/flowers-lake-mountains.webp",
+      "keywords": [
+        "flowers",
+        "lake",
+        "mountains",
+        "sun"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 13486,
+      "sha256": "f6cf2148b7dcfd85b5537ccf416726bea38b5df51c5b0f98e6ff86b8b143e8e7",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#flowers-lake-mountains",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "abstract-swirl",
+      "title": "Colorful abstract orbital swirl",
+      "file": "assets/local-images/abstract-swirl.webp",
+      "keywords": [
+        "abstract",
+        "swirl",
+        "color",
+        "orbit"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 28748,
+      "sha256": "8877fdfb2a11270d804e9f468382d5b6c6eea4bf2447be93a98e0c17b078afbc",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#abstract-swirl",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "sunset-forest-lake",
+      "title": "Sunset over a forest lake",
+      "file": "assets/local-images/sunset-forest-lake.webp",
+      "keywords": [
+        "sunset",
+        "forest",
+        "lake",
+        "silhouette"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 7958,
+      "sha256": "92bb7d04f2b263b3ba9d79fdac94d62d6f7b609e14f7d0a4d91bbeb9f891c00a",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#sunset-forest-lake",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "dragon-mountains",
+      "title": "Dragon silhouette over mountains",
+      "file": "assets/local-images/dragon-mountains.webp",
+      "keywords": [
+        "dragon",
+        "mountains",
+        "fantasy",
+        "silhouette"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 8952,
+      "sha256": "0647f438a7970432dbd43574c939949088886439f46e66f65d895537b533e1b3",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#dragon-mountains",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "ruins-moon",
+      "title": "Ancient ruins beneath the moon",
+      "file": "assets/local-images/ruins-moon.webp",
+      "keywords": [
+        "ruins",
+        "moon",
+        "night",
+        "ancient"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 9948,
+      "sha256": "5a2d1a2efe0cb91540d843eb0055398b7ef4c739d7101af97e0ff0b62421752b",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#ruins-moon",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "boat-night-coast",
+      "title": "Sailboat on a moonlit coast",
+      "file": "assets/local-images/boat-night-coast.webp",
+      "keywords": [
+        "boat",
+        "night",
+        "coast",
+        "moon"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 9134,
+      "sha256": "c9ad8e12205d0a054e0b4884cbc4b7b9d89327b9c069845f2d1cb33ca3c452ab",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#boat-night-coast",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    },
+    {
+      "id": "meadow-castle",
+      "title": "Castle in a bright meadow",
+      "file": "assets/local-images/meadow-castle.webp",
+      "keywords": [
+        "meadow",
+        "castle",
+        "flowers",
+        "mountains"
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 12834,
+      "sha256": "90e147523ecc4c745ae5cf85a75187c23a91501e1747b009fe0753699e2cf722",
+      "creator": "Warpgogol Open Engineering procedural asset generator",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false,
+      "source": "generated:in-repository:tool/generate_local_assets.py#meadow-castle",
+      "provenance": "Procedurally generated in-repository by tool/generate_local_assets.py; no third-party image inputs or embedded external artwork."
+    }
+  ]
+}

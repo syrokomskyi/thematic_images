@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.2.0
+
+### Added
+
+- Added `LocalImageAsset` public metadata for every bundled offline image: keywords, dimensions, SHA-256 integrity digest, creator, license, license URL, attribution requirement, source, and provenance statement.
+- Added the `assets` parameter to `LocalImages` as the dataset adapter seam for application-owned or test-owned asset collections.
+- Added a machine-readable repository manifest at `assets/local-images/manifest.json` plus binary WebP artifacts for auditability.
+
+### Changed
+
+- Replaced the historical 43 MB decimal byte-literal source blob with compact lazily decoded base64 payloads. The generated Dart representation is now about 263 KB while offline and browser operation remain supported.
+- Replaced the legacy bundled artwork with deterministic procedurally generated CC0-1.0 placeholder scenes because the historical files had no auditable per-image provenance. Pixel output for a given key therefore differs from previous releases, while generator dimensions and the API contract remain unchanged.
+
 ## 1.1.0
 
 ### Changed

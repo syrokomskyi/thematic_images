@@ -1,22 +1,34 @@
 part of '../../thematic_images.dart';
 
 /// Entrance point for generate images from local data.
-/// See [data].
+/// See [localImageAssets].
 class LocalImages extends Images {
   /// Constructs an image generator.
   LocalImages({
     super.width,
     super.height,
     super.key,
-  }) : super(keywords: const []);
+    List<LocalImageAsset>? assets,
+  })  : assets = List.unmodifiable(assets ?? localImageAssets),
+        super(keywords: const []) {
+    if (this.assets.isEmpty) {
+      throw ArgumentError.value(assets, 'assets', 'must not be empty');
+    }
+  }
+
+  /// Dataset used by this generator.
+  ///
+  /// Defaults to the bundled provenance-audited [localImageAssets]. Supplying
+  /// a dataset is the supported adapter seam for application-owned assets.
+  final List<LocalImageAsset> assets;
 
   @override
   Future<Image?> get innerNext async {
-    final r = hasKey ? data[key % data.length] : data.randomItem();
-    final bytes = Uint8List.fromList(r.$2);
+    final asset = hasKey ? assets[key % assets.length] : assets.randomItem();
+    final bytes = asset.bytes;
     final decoder = findDecoderForData(bytes);
     if (decoder == null) {
-      throw Exception('Decoder for `${r.$1}` not found.');
+      throw Exception('Decoder for `${asset.id}` not found.');
     }
 
     final image = decoder.decode(bytes)!;
