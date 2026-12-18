@@ -67,16 +67,20 @@ void main() {
 
   group('LocalImages dataset adapter', () {
     test('uses a caller-supplied asset dataset', () async {
-      final asset = localImageAssets.first;
+      final replacement = localImageAssets[1];
       final adapted = await LocalImages(
         width: 32,
         height: 32,
         key: 0,
-        assets: [asset],
+        assets: [replacement],
       ).next;
-      final bundled = await LocalImages(width: 32, height: 32, key: 0).next;
+      final bundledSecondAsset = await LocalImages(
+        width: 32,
+        height: 32,
+        key: 1,
+      ).next;
 
-      expect(encodePng(adapted), equals(encodePng(bundled)));
+      expect(encodePng(adapted), equals(encodePng(bundledSecondAsset)));
     });
 
     test('rejects an empty caller-supplied dataset', () {
